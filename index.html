@@ -14,14 +14,28 @@
     <!-- Vend Sans -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Vend+Sans:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
 
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     <!-- JavaScript file -->
     <script type = "text/javascript" src = "index.js" defer></script>
 
     <title>Pong</title>
 </head>
 <body>
+    <div class = "header">
+        <button id = "muteButton">
+            <i class="fa-solid fa-volume-high"></i>
+        </button>
+    </div>
+    <div class = "text">
+        <h1 class = "title">Pong</h1>
+        <h2 class = "controls">Controls:</h2>
+        <p class = "controls-description">Blue Player: W and S | Red Player: Up and Down Arrow</p>
+    </div>
+
     <div id = "gameContainer">
-        <canvas id = "gameBoard" width = "500" height = "500"></canvas>
+        <canvas id = "gameBoard" width = "550" height = "500"></canvas>
         <div id = "scoreText">0:0</div>
         <button id = "resetButton">Reset</button>
     </div>

@@ -11,8 +11,11 @@ const paddleBorder = "black";
 const ballColor = "yellow";
 const ballBorderColor = "black";
 const ballRadius = 12.5;
-const paddleSpeed = 60;
+const paddleSpeed = 75;
+const muteButton = document.getElementById("muteButton");
+const muteIcon = muteButton.querySelector("i");
 
+let isMuted = false;
 let intervalID;
 let ballSpeed = 1;
 let ballX = gameWidth / 2;
@@ -35,8 +38,18 @@ let paddle2 = {
 };
 
 window.addEventListener("keydown", changeDirection);
+window.addEventListener("click", unlockAudio, {once: true});
+window.addEventListener("keydown", unlockAudio, {once: true});
 resetButton.addEventListener("click", resetGame);
+muteButton.addEventListener("click", () => {
+    isMuted = !isMuted;
 
+    if(isMuted == true) {
+        muteIcon.classList.replace("fa-volume-high", "fa-volume-xmark");
+    } else {
+        muteIcon.classList.replace("fa-volume-xmark", "fa-volume-high");
+    }
+});
 gameStart();
 
 /* All Functions */
@@ -57,7 +70,7 @@ function nextTick() {
 };
 
 function clearBoard() {
-    context.fillStyle = boardBackground;
+    context.fillStyle = "rgba(255, 255, 255, 0.2)";
     context.fillRect(0, 0, gameWidth, gameHeight);
 };
 
@@ -83,9 +96,9 @@ function createBall() {
     }
 
     if(Math.round(Math.random()) == 1) { // 0 or 1
-        ballYDirection = 1;
+        ballYDirection = Math.random() * 1;
     } else {
-        ballYDirection = -1;
+        ballYDirection = Math.random() * -1;
     }
 
     ballX = gameWidth / 2;
@@ -100,13 +113,20 @@ function moveBall() {
 };
 
 function drawBall(ballX, ballY) {
-    context.fillStyle = ballColor;
     context.strokeStyle = ballBorderColor;
     context.lineWidth = 2;
+
+    context.shadowColor = "yellow";
+    context.shadowBlur = 15;
+
+    context.fillStyle = ballColor;
     context.beginPath();
     context.arc(ballX, ballY, ballRadius, 0, 2 * Math.PI);
     context.stroke();
     context.fill();
+
+    // Reset shadow so paddles/other elements don’t glow
+    context.shadowBlur = 0;
 };
 
 function checkCollision() {
@@ -119,7 +139,7 @@ function checkCollision() {
     }
 
     if(ballX <= 0) {
-        player2Score = player2Score + 1;
+        player1Score = player1Score + 1;
         updateScore();
         createBall();
         return;
@@ -136,7 +156,8 @@ function checkCollision() {
         if((ballY > paddle1.y) && (ballY < paddle1.y + paddle1.height)) {
             ballX = (paddle1.x + paddle1.width) + ballRadius; // if ball gets stuck
             ballXDirection = ballXDirection * -1;
-            ballSpeed = ballSpeed * 1.22;
+            ballSpeed = ballSpeed * 1.2;
+            playSound("audio/paddle-hitsound.mp3", 1);
         }
     }
 
@@ -144,7 +165,8 @@ function checkCollision() {
         if((ballY > paddle2.y) && (ballY < paddle2.y + paddle2.height)) {
             ballX = paddle2.x - ballRadius; // if ball gets stuck
             ballXDirection = ballXDirection * -1;
-            ballSpeed = ballSpeed * 1.22;
+            ballSpeed = ballSpeed * 1.2;
+            playSound("audio/paddle-hitsound.mp3", 1);
         }
     }
 };
@@ -212,3 +234,18 @@ function resetGame() {
     clearInterval(intervalID);
     gameStart();
 };
+
+function playSound(src, volume = 1.0) {
+    if(isMuted == true) {
+        return;
+    }
+
+    const sound = new Audio(src);
+    sound.volume = volume;
+    sound.play();
+}
+
+function unlockAudio() {
+    const silent = new Audio();
+    silent.play().catch(() => {});
+}

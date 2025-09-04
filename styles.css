@@ -1,5 +1,9 @@
+.body {
+    font-family: 'Inter', sans-serif;
+}
+
 #gameContainer {
-    padding-top: 50px;
+    padding-top: 5px;
     text-align: center;
 }
 
@@ -19,5 +23,36 @@
     height: 50px;
     border: 2px solid;
     border-radius: 15px;
+    cursor: pointer;
+}
+
+.text {
+    text-align: center;
+}
+
+.text .title {
+    font-size: 48px;
+    margin-bottom: 2px;
+    padding-top: 6px;
+}
+
+.text .controls {
+    font-weight: 500;
+    margin-top: 14px;
+    margin-bottom: 0px;
+}
+
+.text .controls-description {
+    margin-top: 6px;
+    margin-bottom: 16px;
+}
+
+#muteButton {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 24px;
+    background: none;
+    border: none;
     cursor: pointer;
 }
